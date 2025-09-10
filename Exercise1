@@ -1,0 +1,30 @@
+import requests
+import json
+
+def main():
+    # API endpoint
+    url = "https://student-info-api.netlify.app/.netlify/functions/submit_student_info"
+
+    # Data to be sent in JSON format
+    data = {
+        "UCID": "jrk59",
+        "first_name": "Joseph",
+        "last_name": "Kane",
+        "github_username": "jrk59",
+        "discord_username": "_jork_",
+        "favorite_cartoon": "Teen Titans",
+        "favorite_language": "Python",
+        "movie_or_game_or_book": "The Princess Bride",
+        "section": "103"
+    }
+
+    # Send POST request
+    try:
+        response = requests.post(url, json=data)
+        print("Status:", response.status_code)
+        print("Body:", response.text)
+    except requests.RequestException as e:
+        print("An error occurred:", e)
+
+if __name__ == "__main__":
+    main()
